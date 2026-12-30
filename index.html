@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Steven Ji, mechanical and manufacturing engineer in Sydney. Selected work in FPGA control, optical instrumentation, metal additive manufacturing and industrial automation.">
+  <!-- Remove this line if you want search engines to index your portfolio. Anyone with the URL can still see the page. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f8f8f6">
+  <title>Steven Ji — Engineering portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23171919'/%3E%3Cpath d='M4 20h5v-9h6v9h5v-9h6' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+ <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M4 13l8 8 8-8"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+ <symbol id="mark" viewBox="0 0 41 28"><path d="M1 21h8V7h10v14h10V7h10" stroke-width="3.2"/><circle cx="1" cy="21" r="1.6" stroke="none" fill="currentColor"/><circle cx="39" cy="7" r="1.6" stroke="none" fill="currentColor"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to selected work</a>
+<header class="wrap">
+ <a href="#top" class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>Steven Ji</a>
+ <nav aria-label="Main"><a href="#controller">FPGA control</a><a href="#work">Projects</a><a href="#about">About</a>
+ <a class="out" href="https://www.linkedin.com/in/steven-ji/" rel="noreferrer" target="_blank">LinkedIn <svg aria-hidden="true"><use href="#diagonal"/></svg></a></nav>
+</header>
+<main id="main">
+ <section class="wrap hero" id="controller" aria-labelledby="lead">
+  <div class="intro">
+   <div class="label"><span class="dot"></span>Engineering portfolio &nbsp; / &nbsp; Sydney, AU</div>
+   <h1 id="lead">Can the melt&nbsp;pool control the laser?</h1>
+   <p>I’m Steven, a mechanical and manufacturing engineer at UNSW Sydney. I built a 700&nbsp;W metal 3D printer from scratch. I wrote the FPGA controller in Verilog to adjust laser power using the glow of molten metal.</p>
+   <div class="actions"><a class="solid" href="#timing">See the test <svg aria-hidden="true"><use href="#down"/></svg></a><a class="under" href="#work">More projects</a></div>
+  </div>
+  <div class="gallery" data-gallery aria-label="Laser feedback photographs">
+   <div class="screen">
+    <figure><img src="images/step-test.jpeg" alt="Oscilloscope capture showing the yellow laser command dropping just before the green photodiode signal falls." fetchpriority="high" class="scope">
+    <figcaption>Laser command and melt pool response</figcaption></figure>
+    <figure hidden><img src="images/optical-path.jpeg" alt="Monitoring optics aligned on the breadboard above my printer." loading="lazy"><figcaption>Optical path above the build chamber</figcaption></figure>
+    <figure hidden><img src="images/metal-printer.jpeg" alt="The printer I designed and built with an optical head above the sealed chamber and the Siemens touchscreen on the right." loading="lazy"><figcaption>The assembled laser powder bed fusion printer</figcaption></figure>
+    <figure hidden><img src="images/test-coupons.jpeg" alt="Rows of square metal test coupons from one of my builds." loading="lazy"><figcaption>Metal coupons printed for my PhD research</figcaption></figure>
+   </div>
+  </div>
+ </section>
+ <section class="timing" id="timing" aria-labelledby="timingtitle">
+  <div class="wrap timing-inner">
+   <div><div class="label">01 &nbsp;/&nbsp; Feedback control</div><h2 id="timingtitle">Closing the loop</h2>
+   <p>As the laser scans across a bed of metal powder, a small pool of molten metal forms beneath it. I wanted to see how quickly a change in laser power would show up in the light coming back through the optics.</p>
+   <div class="trace"><span><i class="ch1"></i>CH1 &nbsp; Laser command</span><span><i class="ch2"></i>CH2 &nbsp; Photodiode</span></div>
+   </div>
+   <div class="result"><strong>&lt;24 <span>µs</span></strong><p>In this step test the photodiode signal began to fall less than 24&nbsp;µs after I reduced the laser power command.</p>
+   <p class="minor">The oscilloscope cursors are 24&nbsp;µs apart. This test measures the command-to-light response. Measuring the FPGA’s processing delay would require separate timing points.</p></div>
+   <div class="path">
+    <div><div class="stage"><b>01</b> Sense</div><h3>Photodiode</h3><p>A dichroic mirror directs thermal emission from the melt pool onto a coaxial photodiode.</p></div>
+    <div><div class="stage"><b>02</b> Convert</div><h3>Amplifier + ADC</h3><p>A transimpedance amplifier converts the photocurrent to a voltage. The measurement channel can sample at up to 1&nbsp;MSa/s.</p></div>
+    <div><div class="stage"><b>03</b> Compute</div><h3>FPGA</h3><p>I wrote the feedback controller in Verilog using Vivado. It uses the digitised signal to calculate a new laser power command.</p></div>
+    <div><div class="stage"><b>04</b> Adjust</div><h3>DAC + laser</h3><p>The DAC sends an analogue command to the fibre laser. The laser’s response limits how quickly I can vary its optical power.</p></div>
+   </div>
+  </div>
+ </section>
+ <section class="wrap work" id="work" aria-labelledby="worktitle">
+ <div class="section-head"><h2 id="worktitle">Selected projects</h2>
+ <nav aria-label="Project index"><a href="#spectrometer">Optics</a><a href="#printer">Machine design</a><a href="#production">Automation</a><a href="#repairs">Repairs</a></nav></div>
+ <article class="project" id="spectrometer">
+  <div class="gallery" data-gallery aria-label="Spectrometer recovery photographs"><div class="screen">
+   <figure><img src="images/line-scan.jpeg" alt="Spectrometer and source on my bench, with a bright band on the right-hand monitor showing the spectrum." loading="lazy"><figcaption>First spectrum from the recovered 840&nbsp;nm source</figcaption></figure>
+   <figure hidden><img class="contain" src="images/camera-link.jpeg" alt="The Camera Link connector on the FPGA adaptor PCB I designed." loading="lazy"><figcaption>My Camera Link to SYZYGY adaptor board</figcaption></figure>
+  </div></div>
+  <div class="story"><div class="label">02 &nbsp;/&nbsp; Optical instrumentation</div>
+   <h2>Getting a spectrum from an eye scanner</h2>
+   <p>The photodiode told me how brightly the melt pool glowed. I also wanted to know how deep it was. That led me to a spectrometer from a decommissioned Zeiss Cirrus optical coherence tomography (OCT) system.</p>
+   <p>Its line-scan camera had no model number. I found a similar camera through a reverse image search and tried its TTL serial commands. They worked.</p>
+   <details><summary>How I acquired the signal</summary><p>I checked the camera output on an oscilloscope and wrote a custom profile for a National Instruments frame grabber. That’s how I acquired the spectrum on the right-hand monitor.</p><p>I also designed an adaptor PCB to route Camera Link data to the LVDS inputs of a Xilinx Zynq-7000 via the two SYZYGY ports on an Eclypse Z7. I tested acquisition with the frame grabber. Using OCT depth measurements for laser feedback was my proposal in a submitted manuscript.</p></details>
+  </div>
+ </article>
+ <article class="project reverse" id="printer">
+  <div class="gallery" data-gallery aria-label="From CAD to the completed printer"><div class="screen">
+   <figure><img src="images/metal-printer.jpeg" alt="The printer with the laser delivery system, process chamber and touchscreen." loading="lazy"><figcaption>My 700 W metal 3D printer at UNSW</figcaption></figure>
+   <figure hidden><img class="cad" src="images/fusion-model.png" alt="Full Fusion assembly with open chamber doors, the optical head, powder bins and vertical motion hardware." loading="lazy"><figcaption>The complete assembly in Autodesk Fusion</figcaption></figure>
+   <figure hidden><img src="images/cnc-adaptors.jpeg" alt="Three aluminium adaptors that I milled on a DATRON neo." loading="lazy"><figcaption>Optical adaptors after CNC milling</figcaption></figure>
+   <figure hidden><img class="contain" src="images/control-cabinet.jpeg" alt="The power distribution and Siemens PLC in the control cabinet I wired." loading="lazy"><figcaption>PLC, power distribution and field wiring</figcaption></figure>
+  </div></div>
+  <div class="story"><div class="label">03 &nbsp;/&nbsp; Machine design</div>
+   <h2>Building the printer from scratch</h2>
+   <p>Since I needed to change both the optics and the control code as my PhD progressed, I designed my own laser powder bed fusion machine. I machined most of the custom parts, assembled the printer, wired the cabinet and programmed it myself.</p>
+   <p>I used an RTC5 card for beam steering, focus and laser switching. I programmed a Siemens S7-1200 PLC to run the actuators and valves and read the sensors.</p>
+   <details><summary>From CAD to the workshop</summary><p>I modelled the build chamber, optical mounts and powder handling system in Fusion. I milled the optical adaptors on the DATRON neo at UNSW’s James N. Kirby Makerspace and TIG welded the waste powder bin.</p><p>I integrated enclosure interlocks, oxygen monitoring, inert gas recirculation and the touchscreen. I also wrote the operator manual and Laser Safety Management Plan.</p></details>
+  </div>
+ </article>
+ <article class="project" id="production">
+  <div class="gallery" data-gallery aria-label="Electrode production and monitoring photographs"><div class="screen">
+   <figure><img src="images/electrode-line.jpeg" alt="The electrode pilot line I designed, with the press in the foreground." loading="lazy"><figcaption>Electrode production line at UNSW CTET</figcaption></figure>
+   <figure hidden><img class="contain" src="images/plant-monitor.jpeg" alt="The web interface I made, showing temperature at a selected sensor on the digital twin." loading="lazy"><figcaption>My Azure digital twin and web interface</figcaption></figure>
+  </div></div>
+  <div class="story"><div class="label">04 &nbsp;/&nbsp; Industrial automation</div>
+   <h2>From a thesis to a production line</h2>
+   <p>For my honours thesis I led a team looking at how to manufacture desalination electrodes on a larger scale. I introduced and validated an automated process that increased throughput 75-fold.</p>
+   <p>As a manufacturing engineer at UNSW CTET, I designed the A$1&nbsp;million pilot line and oversaw procurement and construction. It’s now in production.</p>
+   <details><summary>Plant monitoring and fieldwork</summary><p>I built an Azure digital twin and a web interface. A Raspberry Pi 4 relays PLC data so operators can click on a sensor in the model and see its reading.</p><p>I also helped design and commission water treatment units in remote communities in NSW and South Australia. The modules use electrodes made on the line.</p></details>
+   <a class="out ref" href="https://patents.google.com/patent/WO2024164798A1/en" rel="noreferrer" target="_blank">Patent application · WO 2024/164798 A1 <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+  </div>
+ </article>
+ </section>
+ <section class="wrap bench" id="repairs" aria-labelledby="bench-title">
+  <div class="label">05 &nbsp;/&nbsp; Fault-finding</div>
+  <h2 id="bench-title">Back on the bench</h2>
+  <div class="triptych">
+  <article><div class="gallery" data-gallery aria-label="OCT realignment"><div class="screen">
+   <figure><img src="images/interferometer.jpeg" alt="The interferometer on the optical bench at UNSW Optometry." loading="lazy"><figcaption>Full-field OCT setup</figcaption></figure>
+   <figure hidden><img src="images/fringes.jpeg" alt="Interference fringes visible on a microprocessor surface after optical alignment." loading="lazy"><figcaption>Recovered fringes</figcaption></figure>
+  </div></div><h3>The missing fringes</h3><p>A phase-shifting OCT system had stopped producing interference fringes. I replaced several linear stages for finer adjustment and realigned the optics until I could see fringes on a microprocessor surface again.</p></article>
+  <article><div class="gallery" data-gallery aria-label="Camera repair"><div class="screen">
+   <figure><img src="images/fundus-camera.jpeg" alt="Inside a Zeiss VISUCAM fundus camera during repair." loading="lazy"><figcaption>Zeiss VISUCAM</figcaption></figure>
+  </div></div><h3>Two faults in one camera</h3><p>The computer booted but the optics stayed off. A thermal camera revealed a shorted capacitor just 1&nbsp;°C warmer than its surroundings. Replacing it restored power. I then replaced a faulty optical encoder and could focus the camera again.</p></article>
+  <article><div class="gallery" data-gallery aria-label="CNC router retrofit"><div class="screen">
+   <figure><img src="images/motion-control.jpeg" alt="CNC router on a workbench beside an oscilloscope during fault diagnosis." loading="lazy"><figcaption>Testing the stepper drives</figcaption></figure>
+   <figure hidden><img src="images/enclosure.jpeg" alt="Restored CNC machine installed inside the enclosure I built." loading="lazy"><figcaption>New enclosure</figcaption></figure>
+  </div></div><h3>A router that wouldn’t move</h3><p>I probed the stepper drive inputs and traced the fault to the motion control card. I fitted a USB Mach3 controller, reconnected the drives and remapped the pins. Once the axes moved again, I built an enclosure.</p></article>
+  </div>
+ </section>
+ <section id="about">
+  <div class="wrap bio"><div><div class="label">06 &nbsp;/&nbsp; About</div><h2>Steven Ji</h2><a class="out ref" href="https://www.linkedin.com/in/steven-ji/" target="_blank" rel="noreferrer">Get in touch on LinkedIn <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div>
+  <div><p>I’m a mechanical and manufacturing engineer and a PhD candidate at UNSW Sydney. I started out studying metal additive manufacturing and ended up taking a course in optics, reverse-engineering an eye scanner and programming an FPGA.</p>
+  <p>I quite enjoy the part of a project where I need a measurement and end up building the instrument to make it. To check the width of individual melt tracks, I built a microscope from spare parts. I could distinguish the 2.19&nbsp;µm bars on a <a href="images/resolution-target.jpeg" class="proof" aria-label="View my microscope image of the USAF resolution target">USAF resolution target</a>.</p>
+  <p class="research">I also analysed and visualised flow simulations for a full-size reverse osmosis module. I’m listed as Xinxiang Ji on the paper. <a class="out" href="https://doi.org/10.3390/membranes11050353" rel="noreferrer" target="_blank">Read the CFD paper <svg aria-hidden="true"><use href="#diagonal"/></svg></a></p>
+  </div></div>
+  <footer class="wrap"><span>Steven Ji &nbsp; / &nbsp; Sydney, Australia</span><a href="#top">Back to top ↑</a></footer>
+ </section>
+</main>
+<dialog aria-label="Enlarged project photograph" id="viewer">
+  <div class="viewer-top"><span class="label" id="count"></span><button class="close" aria-label="Close enlarged photograph">Close &nbsp; ×</button></div>
+  <div class="large"><img alt="" id="full"></div>
+  <div class="viewer-foot"><p id="fulltext"></p><div class="controls"><button class="prev" aria-label="Previous picture">←</button><button class="next" aria-label="Next picture">→</button></div></div>
+</dialog>
+</body></html>
