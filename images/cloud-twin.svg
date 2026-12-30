@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="490" viewBox="0 0 920 490" role="img">
+<title>Cloud architecture for a production line</title>
+<desc>Data from sensors and the plant control system reaches Azure IoT Hub through an edge device. Functions update the digital twin for a web app. Stream Analytics sends data to Blob Storage for later analysis.</desc>
+<defs>
+<marker id="arr" refX="8" refY="4" viewBox="0 0 9 8" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8" stroke="#171717" stroke-width="1" fill="none"/></marker>
+<style>
+text {font-family:Arial,Helvetica,sans-serif;fill:#101010;font-size:21px;text-anchor:middle}
+.small{font-family:'Courier New',monospace;letter-spacing:2px;font-size:17px;fill:#4b4b4b}
+.strong {font-weight:bold;font-size:23px}
+.box {fill:white;stroke:#949494;stroke-width:1.5}
+.wire{stroke:#171717;stroke-width:2;fill:none;marker-end:url(#arr)}
+.art{fill:none;stroke:#171717;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</defs>
+<rect x=".75" y=".75" width="918.5" height="488.5" fill="#fff" stroke="#cecece" stroke-width="1.5"/>
+<path d="M34 67H886M34 213H886" stroke="#dbdbdb" fill="none"/>
+<text x="140" y="44" class="small">FACTORY FLOOR</text>
+<text x="460" y="44" class="small">EDGE DEVICE</text>
+<text x="780" y="44" class="small">CLOUD</text>
+<g class="art">
+<path d="M108 150V93h12l4 29 21-11v12l25-12v39ZM120 137h4m12 0h4m12 0h4"/>
+<rect x="431" y="100" width="58" height="44" rx="2"/>
+<rect x="451" y="111" width="18" height="18"/>
+<path d="M431 110h-7m7 12h-7m7 11h-7m65-23h7m-7 12h7m-7 11h7m-49-33v-7m12 7v-7m12 7v-7m-24 51v7m12-7v7m12-7v7"/>
+<path d="M757 140a14 14 0 0 1-2-28 23 23 0 0 1 44-2 15 15 0 0 1 3 30Z"/><circle cx="778" cy="123" r="4"/><path d="m765 136 10-10m6 0 10 10m-13-17v-10"/>
+</g>
+<text x="140" y="184" class="strong">Sensors / SCADA</text><text x="460" y="184" class="strong">Gateway</text><text x="780" y="184" class="strong">Azure IoT Hub</text>
+<path class="wire" d="M212 124H386"/><path class="wire" d="M531 124H707"/>
+<path d="M780 199v33H25v180" stroke="#171717" fill="none" stroke-width="2"/>
+<g class="box">
+<rect x="56" y="281" width="237" height="53"/><rect x="354" y="281" width="241" height="53"/><rect x="654" y="281" width="236" height="53"/>
+<rect x="56" y="389" width="237" height="53"/><rect x="354" y="389" width="241" height="53"/><rect x="654" y="389" width="236" height="53"/>
+</g>
+<path class="wire" d="M25 307H51"/><path class="wire" d="M293 307H349"/><path class="wire" d="M595 307H649"/>
+<path class="wire" d="M25 410v5H51"/><path class="wire" d="M293 415H349"/><path class="wire" d="M595 415H649"/>
+<circle cx="25" cy="307" r="4.6" fill="#171717"/>
+<text x="145" y="265" class="small">01 / LIVE VIEW</text>
+<text x="175" y="315">Azure Functions</text><text x="475" y="315">Azure Digital Twins</text><text x="772" y="315">Web interface</text>
+<text x="160" y="374" class="small">02 / HISTORICAL</text>
+<text x="175" y="423">Stream Analytics</text><text x="475" y="423">Blob Storage</text><text x="772" y="423">Trend analysis</text>
+</svg>
